@@ -91,7 +91,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(source['version'], '0.1.1')
         self.assertEqual(pbw, self.pbw)
         self.assertEqual(digest, package.sha(pbw))
-        self.assertFalse((self.root / 'release').exists())
+        self.assertFalse((self.root / 'build/release').exists())
 
     def test_rejects_crc_mismatch(self):
         self.write_pbw(corrupt=('gabbro', 'resources'))
@@ -170,7 +170,7 @@ class PackageTests(unittest.TestCase):
         source, pbw, digest = package.validate_build(self.root)
         reports = package.validate_evidence(folder, digest)
         summary = package.stage(self.root, folder, source, pbw, digest, reports)
-        release = self.root / 'release'
+        release = self.root / 'build/release'
         archive = release / 'heptapod-0.1.1-source.zip'
         with zipfile.ZipFile(archive) as source_zip:
             names = source_zip.namelist()

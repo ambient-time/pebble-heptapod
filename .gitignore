@@ -1,3 +1,7 @@
 build/
+release/
 .lock-waf_*
 __pycache__/
+*.py[cod]
+*.log
+.DS_Store
