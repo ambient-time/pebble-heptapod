@@ -2,6 +2,8 @@
 
 ![Heptapod on six Pebble watches](evidence/contact-sheet.png)
 
+The preview shows version 0.1.2, before the optional digital clock.
+
 A Pebble watchface where a broken ring of ink tells the time. Three tendrils
 grow from their clock positions: long for hours, medium for minutes, short for
 seconds. Twelve stays at the top while the ring breathes and the brush tips
@@ -55,8 +57,9 @@ different environment.
 ```sh
 make build PYTHON=python3
 python3 test/package_test.py
-python3 test/emulator.py basalt --fresh
-python3 test/emulator.py gabbro --fresh
+for platform in basalt chalk diorite emery flint gabbro; do
+  python3 test/emulator.py "$platform" --fresh
+done
 make package PYTHON=python3
 ```
 
@@ -68,14 +71,20 @@ UndefinedBehaviorSanitizer.
 `test/emulator.py` creates a new, isolated emulator profile, installs the
 production PBW, checks second-to-second changes and the noon and midnight
 rollovers, and saves screenshots. It never connects to a real watch.
-`make package` checks each payload's size and CRC and builds a source ZIP.
+`make package` checks each payload's size and CRC, validates all six emulator
+reports against the built PBW, and builds a source ZIP. It stages the PBW,
+source ZIP, and `SHA256SUMS` in ignored `build/release/` for attachment to a
+[GitHub release](https://github.com/ambient-time/pebble-heptapod/releases).
+It saves versioned captures and `validation.json` under `evidence/<version>/`.
 `make icon` regenerates the 25×25 menu icon from the same geometry; it needs
 ImageMagick.
 
-`release/` holds the 0.1.0, 0.1.1 and 0.1.2 packages. The screenshots in
-`evidence/` (including [a motion preview](evidence/emery-motion.gif)) come
-from 0.1.2, which had no digital clock. Build logs in earlier commits and the
-release archives contain absolute paths from the original build machine.
+I retain the 0.1.2 reports and the screenshots they name in `evidence/`, along
+with [a motion preview](evidence/emery-motion.gif) and validation summaries.
+They do not validate the current 0.1.5 source or its settings.
+The retained evidence does not establish physical-watch battery use or
+readability, or CloudPebble source import. See
+[evidence/README.md](evidence/README.md) for capture details.
 
 ## License
 

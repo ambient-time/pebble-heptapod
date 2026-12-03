@@ -1,9 +1,9 @@
 # Heptapod source reference
 
 The source of my [Heptapod B](https://datapoems.io/clocks/heptapod/) web clock
-is preserved byte for byte in `source.html`, copied September 5, 2026.
+is archived in `source.html`, originally copied September 5, 2026.
 
-SHA-256: `da8fab84c1f14bac107776367179db23fa00e84263261e92d87e5a45c27cdac8`.
+SHA-256: `2b731afb942b0fcffa39f1c19823fdb0261a5f0b4e03e20655b9f4051457a0fe`.
 
 The archive is reference material, not a runtime dependency. It includes the
 original page's external font and perfect-freehand imports; the native C

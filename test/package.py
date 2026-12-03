@@ -127,8 +127,8 @@ def source_files(root):
 
 def stage(root, evidence, source, pbw, digest, reports):
     files = source_files(root)  # Validate portability inputs before writing any release artifact.
-    out = root / 'release'
-    out.mkdir(exist_ok=True)
+    out = root / 'build' / 'release'
+    out.mkdir(parents=True, exist_ok=True)
     name = f'heptapod-{source["version"]}'
     package = out / f'{name}.pbw'
     shutil.copy2(pbw, package)

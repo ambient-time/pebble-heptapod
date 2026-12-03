@@ -28,8 +28,8 @@ def normalize(data):
 def main(pebble):
     source=json.loads((ROOT/'package.json').read_text())
     slug=source['name'];version=source['version']
-    archive=ROOT/'release'/f'{slug}-{version}-source.zip'
-    production=ROOT/'release'/f'{slug}-{version}.pbw'
+    archive=ROOT/'build/release'/f'{slug}-{version}-source.zip'
+    production=ROOT/'build/release'/f'{slug}-{version}.pbw'
     temp=Path(tempfile.mkdtemp(prefix=slug+'-independent-'))
     checkout=temp/slug;checkout.mkdir()
     try:
