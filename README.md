@@ -79,9 +79,9 @@ It saves versioned captures and `validation.json` under `evidence/<version>/`.
 `make icon` regenerates the 25×25 menu icon from the same geometry; it needs
 ImageMagick.
 
-The checked-in screenshots in `evidence/`, including
-[a motion preview](evidence/emery-motion.gif), and validation summaries are
-from 0.1.2. They do not validate the current 0.1.5 source or its settings.
+I retain the 0.1.2 reports and the screenshots they name in `evidence/`, along
+with [a motion preview](evidence/emery-motion.gif) and validation summaries.
+They do not validate the current 0.1.5 source or its settings.
 The retained evidence does not establish physical-watch battery use or
 readability, or CloudPebble source import. See
 [evidence/README.md](evidence/README.md) for capture details.

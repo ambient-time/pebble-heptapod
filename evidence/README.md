@@ -1,6 +1,6 @@
 # Native Heptapod review evidence
 
-The retained reports and screenshots are version 0.1.2; the source is now
+I retain the 0.1.2 reports and the screenshots they name; the source is now
 0.1.5. These captures predate the optional digital clock and do not validate
 the current source or its settings. `validation.json` pins the historical PBW
 and source ZIP hashes and records six native target profiles. Each report names
